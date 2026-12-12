@@ -13,6 +13,8 @@
   left: 0;
   right: 0;
   height: 60px;
+  /* Siempre por encima del resto de la página */
+  z-index: 100;
 }
 
 .header .left-section {
