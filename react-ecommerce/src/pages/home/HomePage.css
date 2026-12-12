@@ -28,6 +28,8 @@
     padding: 0px;
     margin-left: 20px;
     margin-right: 20px;
+    /* Para que las tarjetas se dibujen encima del banner (que también es relative) */
+    position: relative;
 }
 
 /* @media is used to create responsive design (making the
