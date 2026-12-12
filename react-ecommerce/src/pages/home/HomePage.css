@@ -107,7 +107,7 @@
 }
 
 .home-page .product-container {
-  padding-top: 40px;
+  padding-top: 25px;
   padding-bottom: 25px;
   padding-left: 25px;
   padding-right: 25px;
@@ -125,7 +125,7 @@
   align-items: center;
 
   height: 180px;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 .home-page .product-image {
