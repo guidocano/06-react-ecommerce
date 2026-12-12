@@ -22,7 +22,16 @@ export function HomePage( {cart, loadCart} ) {
       <title>Amockzon.com. Spend less. Enjoy more.</title>
       <Header cart={cart}/>
       <div className="home-page">
-        <img src="/images/amazon-publi2.jpg" alt="Banner" class="responsive-banner"></img>
+        <div className="banner">
+          <img src="/images/banner.jpg" alt="" className="responsive-banner" />
+          <div className="banner-text">
+            <p className="banner-subtitle">Best deals are here!</p>
+            <h1 className="banner-title">
+              Everything you need,<br />
+              delivered to your door.
+            </h1>
+          </div>
+        </div>
         {/* <div class="fixed-background-banner"></div> */}
         <ProductsGrid products={products} loadCart={loadCart}/>
       </div>

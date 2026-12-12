@@ -218,3 +218,47 @@
     height: auto;      /* Mantiene la proporción exacta y muestra todo el alto sin recortar */
     display: block;    /* Elimina el espacio en blanco inferior por defecto de las imágenes */
 }
+
+/* Contenedor del banner: el texto se posiciona respecto de este div */
+.banner {
+  position: relative;
+}
+
+/* El texto va encima de la imagen. Los tamaños en vw
+   hacen que crezca y se achique junto con la imagen. */
+.banner-text {
+  position: absolute;
+  top: 10%;
+  left: 30%;
+  color: white;
+  font-family: "Roboto Condensed", Roboto, Arial;
+  font-weight: 700;
+}
+
+.banner-subtitle {
+  margin: 0 0 0.6vw 0;
+  font-size: 1.9vw;
+}
+
+.banner-title {
+  margin: 0;
+  font-size: 2.9vw;
+  line-height: 1.15;
+}
+
+/* En celulares la imagen mide 200vw y se corre a la izquierda,
+   así que el texto se acomoda y se agranda */
+@media (max-width: 575px) {
+  .banner-text {
+    top: 9vw;
+    left: 8%;
+  }
+
+  .banner-subtitle {
+    font-size: 4.2vw;
+  }
+
+  .banner-title {
+    font-size: 6.2vw;
+  }
+}
