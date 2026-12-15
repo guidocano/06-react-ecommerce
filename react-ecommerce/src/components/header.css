@@ -41,23 +41,21 @@
 }
 
 .header .logo {
-  height: 30px;
-  margin-top: 15px;
+  display: block;
+  color: white;
+  font-family: "Roboto Condensed", Roboto, Arial;
+  font-size: 26px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-.header .mobile-logo {
-  display: none;
-}
-
+/* En celulares el nombre va más chico y en dos líneas */
 @media (max-width: 675px) {
   .header .logo {
-    display: none;
-  }
-
-  .header .mobile-logo {
-    display: block;
-    height: 30px;
-    margin-top: 5px;
+    font-size: 16px;
+    line-height: 1.1;
+    white-space: normal;
+    width: min-content;
   }
 }
 

@@ -19,7 +19,7 @@ export function HomePage( {cart, loadCart} ) {
 
   return (
     <>
-      <title>Amockzon.com. Spend less. Enjoy more.</title>
+      <title>Everyday Goods</title>
       <Header cart={cart}/>
       <div className="home-page">
         <div className="banner">
