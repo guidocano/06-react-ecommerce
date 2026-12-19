@@ -31,8 +31,7 @@ export function HomePage( {cart, loadCart} ) {
               delivered to your door.
             </h1>
           </div>
-        </div>
-        {/* <div class="fixed-background-banner"></div> */}
+        </div>
         <ProductsGrid products={products} loadCart={loadCart}/>
       </div>
     </>

@@ -22,7 +22,7 @@
   grid-template-columns: repeat(7, 1fr);
 
     /* Clave: crear espacio para el banner fijo arriba */
-    margin-top: -18%; /* Debe coincidir con la altura del .fixed-background-banner */
+    margin-top: -18%; /* Sube la grilla para que las tarjetas tapen la parte de abajo del banner */
     /* Propiedades para el contenido */
     flex: 1; /* Ocupa el resto de la altura */
     padding: 0px;
@@ -196,24 +196,6 @@
   height: 34px;
   margin-top: 1px;
 }
-
-/* .fixed-background-banner {
-    position: relative;
-    top: 0;
-    left: 0;
-    
-
-    width: 100vw;
-    height: 500px; 
-    
-
-    background-image: url('/images/amazon-publi.jpg'); 
-    background-size: contain; 
-    background-position: center top; 
-    background-repeat: no-repeat;
-    
-    z-index: -1;
-} */
 
 .responsive-banner {
     width: 100%;       /* Ocupa todo el ancho disponible */
