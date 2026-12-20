@@ -1,16 +1,23 @@
 import axios from "axios";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { formatMoney } from "../../utils/money";
 
 
 export function Product({product, loadCart}) {
     const[quantity, setQuantity] = useState(1);
+    const[showAdded, setShowAdded] = useState(false);
+    const addedTimeoutRef = useRef(null);
 
     const addToCart = async () => {
           await axios.post("/api/cart-items", {
             productId: product.id,
             quantity,
           });
+          setShowAdded(true);
+          clearTimeout(addedTimeoutRef.current);
+          addedTimeoutRef.current = setTimeout(() => {
+            setShowAdded(false);
+          }, 2000);
           await loadCart();
         };
 
@@ -62,7 +69,7 @@ export function Product({product, loadCart}) {
 
       <div className="product-spacer"></div>
 
-      <div className="added-to-cart">
+      <div className={`added-to-cart ${showAdded? "visible": ""}`}>
         <img src="images/icons/checkmark.png" />
         Added
       </div>
