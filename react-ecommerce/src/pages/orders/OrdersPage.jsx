@@ -1,13 +1,15 @@
 import axios from "axios";
 import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money";
-import { useEffect, useState, Fragment } from "react";
+import { useEffect, useState } from "react";
 import { Header } from "../../components/Header";
+import OrderProduct from "./OrderProduct";
 import "./OrdersPage.css";
 
-export function OrdersPage({ cart }) {
+export function OrdersPage({ cart, loadCart }) {
 
   const [orders, setOrders] = useState([]);
+
 
   useEffect(() => {
     axios.get("/api/orders?expand=products").then((response) => {
@@ -46,41 +48,11 @@ export function OrdersPage({ cart }) {
                 </div>
 
                 <div className="order-details-grid">
+
                   {order.products.map((orderProduct) => {
                     return (
-                      <Fragment key={orderProduct.product.id}>
-                        <div className="product-image-container">
-                          <img src={orderProduct.product.image} />
-                        </div>
-
-                        <div className="product-details">
-                          <div className="product-name">
-                            {orderProduct.product.name}
-                          </div>
-                          <div className="product-delivery-date">
-                            Arriving on: {dayjs(orderProduct.product.estimatedDeliveryTimeMs).format("MMMM D")}
-                          </div>
-                          <div className="product-quantity">Quantity: {orderProduct.quantity}</div>
-                          <button className="buy-again-button button-primary">
-                            <img
-                              className="buy-again-icon"
-                              src="images/icons/buy-again.png"
-                            />
-                            <span className="buy-again-message">
-                              Buy again
-                            </span>
-                          </button>
-                        </div>
-
-                        <div className="product-actions">
-                          <a >
-                            <button className="track-package-button button-secondary">
-                              Track package
-                            </button>
-                          </a>
-                        </div>
-                      </Fragment>
-                    );
+                      <OrderProduct loadCart={loadCart} orderProduct={orderProduct} key={orderProduct.product.id} />
+                    )
                   })}
 
 
