@@ -2,7 +2,7 @@ import axios from "axios";
 import dayjs from "dayjs";
 import { useState, Fragment, useRef } from "react";
 
-export default function Order({ loadCart, orderProduct }) {
+export function OrderProduct({ loadCart, orderProduct }) {
 
   const[showAdded, setShowAdded] = useState(false);
   const addedTimeoutRef = useRef(null);
