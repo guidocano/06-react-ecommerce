@@ -3,7 +3,7 @@ import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money";
 import { useEffect, useState } from "react";
 import { Header } from "../../components/Header";
-import OrderProduct from "./OrderProduct";
+import { OrderProduct } from "./OrderProduct";
 import "./OrdersPage.css";
 
 export function OrdersPage({ cart, loadCart }) {

@@ -1,25 +1,13 @@
-import axios from "axios";
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { formatMoney } from "../../utils/money";
+import { AddedMessage } from "../../components/AddedMessage";
+import { useAddToCart } from "../../hooks/useAddToCart";
 
 
 export function Product({product, loadCart}) {
-    const[quantity, setQuantity] = useState(1);
-    const[showAdded, setShowAdded] = useState(false);
-    const addedTimeoutRef = useRef(null);
 
-    const addToCart = async () => {
-          await axios.post("/api/cart-items", {
-            productId: product.id,
-            quantity
-          });
-          setShowAdded(true);
-          clearTimeout(addedTimeoutRef.current);
-          addedTimeoutRef.current = setTimeout(() => {
-            setShowAdded(false);
-          }, 2000);
-          await loadCart();
-        };
+    const[quantity, setQuantity] = useState(1);
+    const {addToCart, showAdded} = useAddToCart(loadCart)
 
     const selectQuantity = (event) => {
             const quantitySelected = Number(event.target.value);
@@ -67,20 +55,17 @@ export function Product({product, loadCart}) {
         </select>
       </div>
 
-      <div className="product-spacer"></div>
-
-      <div className={`added-to-cart ${showAdded? "visible": ""}`}>
-        <img src="images/icons/checkmark.png" />
-        Added
-      </div>
+      <div className="product-spacer"></div>   
 
       <button
         className="add-to-cart-button button-primary"
         data-testid="add-to-cart-button"
-        onClick={addToCart}
+        onClick={() => {addToCart(product.id, quantity)}}
       >
         Add to Cart
       </button>
+      
+      <AddedMessage showAdded={showAdded} />
     </div>
   );
 }
