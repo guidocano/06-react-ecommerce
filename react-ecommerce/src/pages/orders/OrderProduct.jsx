@@ -1,6 +1,7 @@
 import axios from "axios";
 import dayjs from "dayjs";
 import { useState, Fragment, useRef } from "react";
+import { AddedMessage } from "../../components/AddedMessage";
 
 export function OrderProduct({ loadCart, orderProduct }) {
 
@@ -46,10 +47,7 @@ export function OrderProduct({ loadCart, orderProduct }) {
             Buy again
           </span>
         </button>
-        <div className={`added-to-cart ${showAdded? "visible": ""}`}>
-        <img src="images/icons/checkmark.png" />
-          Added
-        </div>
+        <AddedMessage showAdded={showAdded} />
       </div>
 
       <div className="product-actions">

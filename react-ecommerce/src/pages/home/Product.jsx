@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useState, useRef } from "react";
 import { formatMoney } from "../../utils/money";
+import { AddedMessage } from "../../components/AddedMessage";
 
 
 export function Product({product, loadCart}) {
@@ -67,12 +68,7 @@ export function Product({product, loadCart}) {
         </select>
       </div>
 
-      <div className="product-spacer"></div>
-
-      <div className={`added-to-cart ${showAdded? "visible": ""}`}>
-        <img src="images/icons/checkmark.png" />
-        Added
-      </div>
+      <div className="product-spacer"></div>   
 
       <button
         className="add-to-cart-button button-primary"
@@ -81,6 +77,8 @@ export function Product({product, loadCart}) {
       >
         Add to Cart
       </button>
+      
+      <AddedMessage showAdded={showAdded} />
     </div>
   );
 }
