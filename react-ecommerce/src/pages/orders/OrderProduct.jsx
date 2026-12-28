@@ -1,25 +1,11 @@
-import axios from "axios";
 import dayjs from "dayjs";
-import { useState, Fragment, useRef } from "react";
+import { Fragment } from "react";
 import { AddedMessage } from "../../components/AddedMessage";
+import { useAddToCart } from "../../hooks/useAddToCart";
 
 export function OrderProduct({ loadCart, orderProduct }) {
 
-  const[showAdded, setShowAdded] = useState(false);
-  const addedTimeoutRef = useRef(null);
-
-  const addToCart = async (productId) => {
-      await axios.post("/api/cart-items", {
-        productId: productId,
-        quantity: 1
-      });
-      setShowAdded(true);
-      clearTimeout(addedTimeoutRef.current);
-      addedTimeoutRef.current = setTimeout(() => {
-        setShowAdded(false);
-      }, 2000);
-      await loadCart();
-    };
+  const { addToCart, showAdded } = useAddToCart(loadCart)
 
   return (
     <Fragment>
@@ -37,7 +23,7 @@ export function OrderProduct({ loadCart, orderProduct }) {
         <div className="product-quantity">Quantity: {orderProduct.quantity}</div>
         <button 
           className="buy-again-button button-primary"
-          onClick={() => addToCart(orderProduct.product.id)}
+          onClick={() => addToCart(orderProduct.product.id, 1)}
         >
           <img
             className="buy-again-icon"
