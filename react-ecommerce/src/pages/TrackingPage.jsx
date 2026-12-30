@@ -1,8 +1,34 @@
-import { Link } from "react-router"
+import dayjs from "dayjs";
+import axios from "axios"
+import { Link, useParams} from "react-router"
+import { useEffect, useState } from "react"
 import { Header } from "../components/Header"
 import "./TrackingPage.css"
 
 export function TrackingPage( {cart}) {
+
+    const { orderId, productId } = useParams()
+    const [ orderData, setOrderData ] = useState(null)
+
+    useEffect(() => {
+        const fetchData = async () => {
+            const response = await axios.get(`/api/orders/${orderId}?expand=products`);
+            setOrderData(response.data);
+        }
+        fetchData()
+    }, [orderId]
+    )
+
+    if (!orderData) {
+        return null
+    }
+
+    const orderProduct = orderData.products.find((orderProduct) => {
+        return orderProduct.productId === productId
+    })
+
+    // console.log(orderProduct.estimatedDeliveryTimeMs)
+
     return (
         <>
             <title>Tracking</title>
@@ -15,18 +41,18 @@ export function TrackingPage( {cart}) {
                 </Link>
 
                 <div className="delivery-date">
-                Arriving on Monday, June 13
+                Arriving on {dayjs(orderProduct.estimatedDeliveryTimeMs).format("dddd, MMMM D")}
                 </div>
 
                 <div className="product-info">
-                Black and Gray Athletic Cotton Socks - 6 Pairs
+                {orderProduct.product.name}
                 </div>
 
                 <div className="product-info">
-                Quantity: 1
+                Quantity: {orderProduct.quantity}
                 </div>
 
-                <img className="product-image" src="images/products/athletic-cotton-socks-6-pairs.jpg" />
+                <img className="product-image" src={orderProduct.product.image} />
 
                 <div className="progress-labels-container">
                 <div className="progress-label">

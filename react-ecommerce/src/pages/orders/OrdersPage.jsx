@@ -51,7 +51,7 @@ export function OrdersPage({ cart, loadCart }) {
 
                   {order.products.map((orderProduct) => {
                     return (
-                      <OrderProduct loadCart={loadCart} orderProduct={orderProduct} key={orderProduct.product.id} />
+                      <OrderProduct loadCart={loadCart} orderId={order.id} orderProduct={orderProduct} key={orderProduct.product.id} />
                     )
                   })}
 

@@ -4,7 +4,7 @@ import { AddedMessage } from "../../components/AddedMessage";
 import { useAddToCart } from "../../hooks/useAddToCart";
 import { Link } from "react-router";
 
-export function OrderProduct({ loadCart, orderProduct }) {
+export function OrderProduct({ loadCart, orderId, orderProduct }) {
 
   const { addToCart, showAdded } = useAddToCart(loadCart)
 
@@ -19,7 +19,7 @@ export function OrderProduct({ loadCart, orderProduct }) {
           {orderProduct.product.name}
         </div>
         <div className="product-delivery-date">
-          Arriving on: {dayjs(orderProduct.product.estimatedDeliveryTimeMs).format("MMMM D")}
+          Arriving on: {dayjs(orderProduct.estimatedDeliveryTimeMs).format("MMMM D")}
         </div>
         <div className="product-quantity">Quantity: {orderProduct.quantity}</div>
         <button 
@@ -38,7 +38,7 @@ export function OrderProduct({ loadCart, orderProduct }) {
       </div>
 
       <div className="product-actions">
-          <Link to="/tracking" >
+          <Link to={`/tracking/${orderId}/${orderProduct.product.id}`} >
             <button className="track-package-button button-secondary">
               Track package
             </button>
