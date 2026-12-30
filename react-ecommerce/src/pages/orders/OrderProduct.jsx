@@ -2,6 +2,7 @@ import dayjs from "dayjs";
 import { Fragment } from "react";
 import { AddedMessage } from "../../components/AddedMessage";
 import { useAddToCart } from "../../hooks/useAddToCart";
+import { Link } from "react-router";
 
 export function OrderProduct({ loadCart, orderProduct }) {
 
@@ -37,11 +38,11 @@ export function OrderProduct({ loadCart, orderProduct }) {
       </div>
 
       <div className="product-actions">
-        <a >
-          <button className="track-package-button button-secondary">
-            Track package
-          </button>
-        </a>
+          <Link to="/tracking" >
+            <button className="track-package-button button-secondary">
+              Track package
+            </button>
+          </Link>
       </div>
     </Fragment>
   );
