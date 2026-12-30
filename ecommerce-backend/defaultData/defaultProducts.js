@@ -628,5 +628,20 @@ export const defaultProducts = [
       "vinyl",
       "1968"
     ]
+  },
+  {
+    "id": "14e02b81-6266-4d1b-85c1-2ae93d64d61c",
+    "image": "images/products/david-bowie-aladdin-sane.jpg",
+    "name": "David Bowie – Aladdin Sane",
+    "rating": {
+      "stars": 4.5,
+      "count": 412
+    },
+    "priceCents": 2999,
+    "keywords": [
+      "rock",
+      "vinyl",
+      "1973"
+    ]
   }
 ];
