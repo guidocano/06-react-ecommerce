@@ -14,14 +14,14 @@ describe('Product component', () => {
   beforeEach(() => {
     product = {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-    image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-    name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
+    image: "images/products/the-beatles-abbey-road.jpg",
+    name: "The Beatles – Abbey Road",
     rating: {
       stars: 4.5,
       count: 87
     },
-    priceCents: 1090,
-    keywords: ["socks", "sports", "apparel"]
+    priceCents: 3499,
+    keywords: ["rock", "vinyl", "1969"]
   };
 
   loadCart= vi.fn()
@@ -34,18 +34,18 @@ describe('Product component', () => {
         render(<Product product={product} loadCart={loadCart}/>);
 
         expect(
-            screen.getByText('Black and Gray Athletic Cotton Socks - 6 Pairs')
+            screen.getByText('The Beatles – Abbey Road')
             ).toBeInTheDocument();
 
         expect(
-            screen.getByText('$10.90')
+            screen.getByText('$34.99')
         ).toBeInTheDocument();
 
         expect(
             screen.getByTestId('product-image')
 
         
-        ).toHaveAttribute('src', 'images/products/athletic-cotton-socks-6-pairs.jpg');
+        ).toHaveAttribute('src', 'images/products/the-beatles-abbey-road.jpg');
 
         expect(
             screen.getByTestId('product-rating-stars-image')
