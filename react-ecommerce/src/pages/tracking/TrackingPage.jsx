@@ -2,22 +2,36 @@ import dayjs from "dayjs";
 import axios from "axios"
 import { Link, useParams} from "react-router"
 import { useEffect, useState } from "react"
-import { Header } from "../components/Header"
+import { Header } from "../../components/Header"
+import { TrackingNotFound } from "./TrackingNotFound";
 import "./TrackingPage.css"
 
 export function TrackingPage( {cart}) {
 
     const { orderId, productId } = useParams()
     const [ orderData, setOrderData ] = useState(null)
+    const [ errorFound, setErrorFound ] = useState(false)
 
     useEffect(() => {
         const fetchData = async () => {
-            const response = await axios.get(`/api/orders/${orderId}?expand=products`);
-            setOrderData(response.data);
+            try {
+                const response = await axios.get(`/api/orders/${orderId}?expand=products`);
+                setOrderData(response.data);
+            } catch (error) {
+                console.log("Failed to load order", error)
+                setErrorFound(true)
+            }
         }
         fetchData()
     }, [orderId]
     )
+
+
+    if (errorFound) {
+        return (
+            <TrackingNotFound cart={cart}/>
+        )
+    }
 
     if (!orderData) {
         return null
@@ -26,6 +40,10 @@ export function TrackingPage( {cart}) {
     const orderProduct = orderData.products.find((orderProduct) => {
         return orderProduct.productId === productId
     })
+
+    if (!orderProduct) {
+        return <TrackingNotFound cart={cart} />
+    }
 
     const orderTotalTime = orderProduct.estimatedDeliveryTimeMs - orderData.orderTimeMs
     const orderPassedTime = Date.now() - orderData.orderTimeMs
