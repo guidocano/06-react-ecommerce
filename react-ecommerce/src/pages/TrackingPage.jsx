@@ -27,7 +27,11 @@ export function TrackingPage( {cart}) {
         return orderProduct.productId === productId
     })
 
-    // console.log(orderProduct.estimatedDeliveryTimeMs)
+    const orderTotalTime = orderProduct.estimatedDeliveryTimeMs - orderData.orderTimeMs
+    const orderPassedTime = Date.now() - orderData.orderTimeMs
+    const progressPercent = Math.min(orderPassedTime / orderTotalTime * 100, 100)
+
+ 
 
     return (
         <>
@@ -44,6 +48,7 @@ export function TrackingPage( {cart}) {
                 Arriving on {dayjs(orderProduct.estimatedDeliveryTimeMs).format("dddd, MMMM D")}
                 </div>
 
+
                 <div className="product-info">
                 {orderProduct.product.name}
                 </div>
@@ -55,19 +60,19 @@ export function TrackingPage( {cart}) {
                 <img className="product-image" src={orderProduct.product.image} />
 
                 <div className="progress-labels-container">
-                <div className="progress-label">
+                <div className={`progress-label ${progressPercent < 50? "current-status" : ""}`}>
                     Preparing
                 </div>
-                <div className="progress-label current-status">
+                <div className={`progress-label ${progressPercent >= 50 && progressPercent < 100 ? "current-status" : ""} `}>
                     Shipped
                 </div>
-                <div className="progress-label">
+                <div className={`progress-label ${progressPercent === 100 ? "current-status" : ""} `}>
                     Delivered
                 </div>
                 </div>
 
                 <div className="progress-bar-container">
-                <div className="progress-bar"></div>
+                <div className="progress-bar" style={{width: `${progressPercent}%`}}></div>
                 </div>
             </div>
             </div>
